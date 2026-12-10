@@ -1,0 +1,1 @@
+Base principal: MojoLauncher-3_openjdk.zip fornecido nesta conversa.\nReferência visual e código original: Amethyst-Android-3_openjdk.zip fornecido nesta conversa.\nA referência Amethyst está isolada e não é incluída no source set de compilação.\n
