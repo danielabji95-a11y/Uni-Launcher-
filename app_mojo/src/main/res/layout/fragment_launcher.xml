@@ -162,40 +162,12 @@
         app:layout_constraintBottom_toTopOf="@id/mc_version_spinner"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <ImageView
-            android:id="@+id/account_card_face"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_field"
-            android:padding="3dp"
-            android:src="@drawable/ic_nav_user"
-            android:contentDescription="Skin da conta"/>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CONTA ATIVA"
-                android:textColor="@color/secondary_text"
-                android:textSize="10sp"/>
-
-            <TextView
-                android:id="@+id/account_card_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Nenhuma conta"
-                android:textColor="@color/primary_text"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:maxLines="1"/>
-        </LinearLayout>
+        <com.kdt.mcgui.AccountSpinner
+            android:id="@+id/account_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:dropDownWidth="250dp"
+            android:dropDownVerticalOffset="52dp" />
     </LinearLayout>
 
     <View

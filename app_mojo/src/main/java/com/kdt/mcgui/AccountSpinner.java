@@ -241,9 +241,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
         Account account = mAdapter.getItem(i);
         if(account == null) {
-            if(i == 0) {
-                createAccount();
-            }else {
+            if(i != 0) {
                 Tools.showError(adapterView.getContext(), new NullPointerException());
             }
             return;

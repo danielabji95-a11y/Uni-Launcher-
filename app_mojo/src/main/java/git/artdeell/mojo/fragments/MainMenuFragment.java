@@ -36,8 +36,6 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
-import git.artdeell.mojo.authenticator.accounts.Account;
-import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
@@ -50,8 +48,6 @@ public class MainMenuFragment extends Fragment {
 
     private mcVersionSpinner mVersionSpinner;
     private ImageView mWallpaperView;
-    private ImageView mAccountFace;
-    private TextView mAccountName;
     private boolean introPlayed = false;
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
@@ -72,9 +68,6 @@ public class MainMenuFragment extends Fragment {
 
     private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
         (preferences, key) -> {
-            if ("selected_account_file".equals(key)) {
-                updateAccountCard();
-            }
             if (PREF_WALLPAPER.equals(key)) {
                 applyWallpaper();
             }
@@ -106,8 +99,6 @@ public class MainMenuFragment extends Fragment {
 
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
         mWallpaperView = view.findViewById(R.id.bg_wallpaper);
-        mAccountFace = view.findViewById(R.id.account_card_face);
-        mAccountName = view.findViewById(R.id.account_card_name);
 
         customControlButton.setOnClickListener(v ->
             startActivity(new Intent(
@@ -154,7 +145,6 @@ public class MainMenuFragment extends Fragment {
         );
 
         applyWallpaper();
-        updateAccountCard();
         playIntro(view);
     }
 
@@ -287,40 +277,6 @@ public class MainMenuFragment extends Fragment {
         }
     }
 
-    private void updateAccountCard() {
-        if (mAccountName == null || mAccountFace == null) return;
-
-        try {
-            Account account = Accounts.getCurrent();
-
-            if (account == null) {
-                mAccountName.setText("Nenhuma conta");
-                mAccountFace.setImageResource(R.drawable.ic_nav_user);
-                return;
-            }
-
-            String username = account.username;
-
-            if (username == null || username.trim().isEmpty()) {
-                username = "Conta ativa";
-            }
-
-            mAccountName.setText(username);
-
-            Bitmap face = account.getSkinFace();
-
-            if (face != null) {
-                mAccountFace.setImageBitmap(face);
-            } else {
-                mAccountFace.setImageResource(R.drawable.ic_nav_user);
-            }
-
-        } catch (Exception e) {
-            mAccountName.setText("Conta indisponível");
-            mAccountFace.setImageResource(R.drawable.ic_nav_user);
-        }
-    }
-
     private void playIntro(View root) {
         if (introPlayed) return;
         introPlayed = true;
@@ -396,8 +352,6 @@ public class MainMenuFragment extends Fragment {
         if (prefs != null) {
             prefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
         }
-
-        updateAccountCard();
         applyWallpaper();
     }
 
