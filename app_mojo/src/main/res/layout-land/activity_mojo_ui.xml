@@ -6,6 +6,17 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
+    <com.kdt.mcgui.AccountSpinner
+        android:id="@+id/account_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_42sdp"
+
+        android:dropDownWidth="wrap_content"
+        android:dropDownVerticalOffset="@dimen/_42sdp"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
     <ImageButton
         android:id="@+id/setting_button"
         android:layout_width="@dimen/_52sdp"
@@ -26,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/progress_layout"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
 
 
     <com.kdt.mcgui.ProgressLayout
